@@ -1,0 +1,36 @@
+{
+  "optimal_energy": -1.8572353794792502,
+  "num_optimizer_evals": 50,
+  "timestamp": "2025-10-29T19:31:15.375499",
+  "optimal_parameters": {
+    "param_0": 0.3119184221833223,
+    "param_1": -0.8013322584096794,
+    "param_2": 3.374124691978101,
+    "param_3": 0.8334805620316855
+  },
+  "success": true,
+  "qiskit_version": "2.2.2",
+  "optimizer": "COBYLA",
+  "hamiltonian_terms": [
+    {
+      "pauli": "II",
+      "coefficient": -1.052373
+    },
+    {
+      "pauli": "IZ",
+      "coefficient": 0.397937
+    },
+    {
+      "pauli": "ZI",
+      "coefficient": -0.397937
+    },
+    {
+      "pauli": "ZZ",
+      "coefficient": -0.01128
+    },
+    {
+      "pauli": "XX",
+      "coefficient": 0.180931
+    }
+  ]
+}

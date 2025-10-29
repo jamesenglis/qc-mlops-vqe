@@ -1,0 +1,54 @@
+name: Quantum CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run VQE training
+      run: |
+        python run_vqe.py
+        
+    - name: Upload results
+      uses: actions/upload-artifact@v4
+      with:
+        name: vqe-results
+        path: outputs/
+        retention-days: 7
+        
+    - name: Display results summary
+      run: |
+        echo "=== VQE Training Complete ==="
+        if [ -f outputs/*.json ]; then
+          python -c "
+          import json, glob
+          files = glob.glob('outputs/*.json')
+          if files:
+              with open(max(files, key=lambda x: len(x)), 'r') as f:
+                  data = json.load(f)
+              print(f'Optimal Energy: {data[\\\"optimal_energy\\\"]:.6f} Ha')
+              print(f'Evaluations: {data[\\\"num_optimizer_evals\\\"]}')
+          else:
+              print('No results found')
+          "
+        else
+          echo "No results generated"
+        fi
